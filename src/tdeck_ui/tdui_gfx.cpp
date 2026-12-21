@@ -1,5 +1,5 @@
 /* T-Deck Plus UI - graphics primitives. See tdui_gfx.h. GPL-3.0-or-later. */
-#if defined(TTGO_T_DECK_PLUS) || defined(TDUI_SIM)
+#if (defined(TTGO_T_DECK_PLUS) && defined(TDECK_UI)) || defined(TDUI_SIM)
 
 #include "tdui_gfx.h"
 
