@@ -19,6 +19,17 @@ Screenshots are from the desktop simulator in `tools/tdeck_sim`, which runs the 
 | ![Settings](../../images/tdeck_ui/setup.png) | ![Theme editor](../../images/tdeck_ui/theme_editor.png) |
 | **Settings** on the device (display, units, sounds, profiles, radio) | **Theme editor** with presets and custom colours |
 
+### Themes
+
+Nine built-in presets (Sky is the default), each editable. A few of them on the Home screen:
+
+| | |
+|:-:|:-:|
+| ![Midnight](../../images/tdeck_ui/theme_midnight.png) | ![Daylight](../../images/tdeck_ui/theme_daylight.png) |
+| **Midnight** | **Daylight** |
+| ![Amber](../../images/tdeck_ui/theme_amber.png) | ![Violet](../../images/tdeck_ui/theme_violet.png) |
+| **Amber** | **Violet** |
+
 ## Notes
 
 - Pin-driving options (TX/message LED, buzzer, flashlight, PTT) are not offered on this board and are forced off, including from the web setup page, because those GPIOs are used by the T-Deck Plus hardware.
