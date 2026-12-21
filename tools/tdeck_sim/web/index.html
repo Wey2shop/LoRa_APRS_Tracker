@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-Deck Plus UI Simulator - LoRa APRS Tracker</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot"></span> T-Deck Plus UI Simulator <small>LoRa APRS Tracker &middot; UI core compiled to WebAssembly</small></div>
+  <div class="topctl">
+    <label>Scale <select id="scale"><option value="1.5">1.5&times;</option><option value="2" selected>2&times;</option><option value="2.5">2.5&times;</option></select></label>
+    <button id="btnSound" class="ghost">Sound: click to enable</button>
+  </div>
+</header>
+
+<main>
+  <section class="device-wrap">
+    <div class="device" id="device">
+      <div class="bezel">
+        <div class="screen-frame">
+          <canvas id="screen" width="320" height="240"></canvas>
+          <div class="screen-off" id="screenOff">screen off &middot; any input wakes</div>
+        </div>
+        <div class="speaker-grill"></div>
+      </div>
+      <div class="ball-row">
+        <div class="trackball" id="trackball" title="Trackball: click centre to select, click edges or drag / scroll to roll">
+          <div class="tb-ring"></div>
+          <div class="tb-ball"></div>
+          <span class="tb-arrow up" data-dir="0">&#9650;</span>
+          <span class="tb-arrow down" data-dir="1">&#9660;</span>
+          <span class="tb-arrow left" data-dir="2">&#9664;</span>
+          <span class="tb-arrow right" data-dir="3">&#9654;</span>
+        </div>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+      <div class="kb-note">Key legends approximate the T-Deck keyboard &middot; <b>alt</b> then key = symbol &middot; <b>alt+B</b> = keyboard light (keyboard firmware feature)</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <details open>
+      <summary>Station identity</summary>
+      <div class="row"><label>Callsign profiles</label><input id="idCalls" value="N0CALL-7,N0CALL-9" title="Comma separated, as in your Beacons config"></div>
+      <div class="row"><label>Email</label><input id="idEmail" value="me@example.com" title="Config.email, used by the Email my position shortcut"></div>
+      <div class="row"><label>Radio</label><input id="rfFreq" type="number" value="439912500" step="500" title="Hz"><span class="unit">Hz</span></div>
+      <div class="row"><label>SF / CR</label><input id="rfSf" type="number" value="12" min="7" max="12"><label class="sm">CR 4/</label><input id="rfCr" type="number" value="5" min="5" max="8"></div>
+      <div class="row"><label>BW</label><input id="rfBw" type="number" value="125000" step="1"><span class="unit">Hz</span></div>
+      <div class="row"><button id="btnIdentity">Apply</button><button id="btnReboot" class="ghost">Reboot (boot screen)</button></div>
+      <div class="row"><span class="hint">This panel = what is in your config. Callsigns here only seed the profiles; edit them on the device under Setup &gt; Beacon profiles.</span></div>
+      <hr>
+      <div class="row"><label class="chk"><input type="checkbox" id="wxOn"> Weather sensor</label></div>
+      <div class="row"><label>Temp</label><input id="wxT" type="number" value="11.5" step="0.1"><span class="unit">&deg;C</span><label class="sm">RH</label><input id="wxH" type="number" value="82"><span class="unit">%</span></div>
+      <div class="row"><label>Pressure</label><input id="wxP" type="number" value="1013"><span class="unit">hPa</span></div>
+    </details>
+
+    <details open>
+      <summary>Incoming traffic</summary>
+      <div class="row"><label>From</label><input id="msgFrom" value="M0SIM-7"></div>
+      <div class="row"><label>Text</label><input id="msgText" value="Hi, are you on the hill today? 73" maxlength="67"></div>
+      <div class="row"><button id="btnMsg">Receive message</button><button id="btnRandMsg" class="ghost">Random</button></div>
+      <hr>
+      <div class="row"><label>Station</label><input id="stCall" value="2E0SIM-9"><input id="stDist" type="number" value="4.2" step="0.1" title="km"><span class="unit">km</span></div>
+      <div class="row"><label>Bearing</label><input id="stBrg" type="number" value="135" min="0" max="359"><label class="sm">RSSI</label><input id="stRssi" type="number" value="-104"></div>
+      <div class="row"><label>Comment</label><input id="stCmt" value="LoRa APRS iGate test"></div>
+      <div class="row"><button id="btnStation">Station heard</button><button id="btnRandSt" class="ghost">Random</button></div>
+      <hr>
+      <div class="row"><label class="chk"><input type="checkbox" id="autoTraffic"> Auto traffic (stations ~20s, messages ~75s)</label></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="autoReply" checked> Others ack &amp; reply to my messages</label></div>
+    </details>
+
+    <details open>
+      <summary>GPS &amp; motion</summary>
+      <div class="row"><label class="chk"><input type="checkbox" id="gpsFix" checked> Fix</label><label class="sm">Sats</label><input id="gpsSats" type="number" value="9" min="0" max="24"></div>
+      <div class="row"><label>Lat / Lon</label><input id="gpsLat" type="number" value="52.4862" step="0.0001"><input id="gpsLon" type="number" value="-1.8904" step="0.0001"></div>
+      <div class="row"><label>Speed</label><input id="gpsSpeed" type="number" value="0" min="0" max="200"><span class="unit">km/h</span><label class="sm">Course</label><input id="gpsCourse" type="number" value="45" min="0" max="359"></div>
+      <div class="row"><label>Alt</label><input id="gpsAlt" type="number" value="140"><span class="unit">m</span><button id="btnDrive" class="ghost">Drive 50 km/h</button></div>
+    </details>
+
+    <details open>
+      <summary>Power &amp; links</summary>
+      <div class="row"><label>Battery</label><input id="batPct" type="range" min="0" max="100" value="78"><span id="batVal" class="unit">78%</span></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="batChg"> Charging</label><label class="chk"><input type="checkbox" id="btConn"> BT connected</label></div>
+      <div class="row"><button id="btnLowBat" class="ghost">Low battery event</button></div>
+    </details>
+
+    <details open>
+      <summary>Device output log <button id="btnClearLog" class="tiny ghost">clear</button></summary>
+      <div class="log" id="log"></div>
+    </details>
+
+    <details>
+      <summary>PC keyboard shortcuts</summary>
+      <ul class="help">
+        <li>Type normally: letters, digits, punctuation go to the T-Deck keyboard</li>
+        <li><b>Arrow keys</b> or mouse wheel over the device = trackball roll</li>
+        <li><b>Tab</b> = trackball button (tap = click, hold = quick messages / unlock) &middot; <b>Enter</b> &middot; <b>Backspace</b> (back when empty)</li>
+        <li><b>Space</b> on Home = lock. Locked: any key wakes the clock, hold Tab or the trackball 1 s to unlock</li>
+        <li><b>Q</b> on Home/Msgs = quick messages menu</li>
+        <li><b>Esc</b> = back (the real keyboard has no Esc; the UI never needs it)</li>
+        <li>Mouse on the screen = touch: tap, drag lists to scroll, tap status bar for notifications</li>
+      </ul>
+      <div class="row"><button id="btnResetSettings" class="ghost">Reset saved settings</button></div>
+    </details>
+  </section>
+</main>
+
+<script src="tdeck_ui_wasm.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>

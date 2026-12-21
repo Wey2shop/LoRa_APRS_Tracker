@@ -1,0 +1,3 @@
+# build output of ../build.ps1
+tdeck_ui.wasm
+tdeck_ui_wasm.js
