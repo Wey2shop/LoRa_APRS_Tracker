@@ -17,6 +17,12 @@ ____________________________________________________
 
 # WEB FLASHER/INSTALLER is <a href="https://richonguzman.github.io/lora-tracker-web-flasher/installer.html" target="_blank">here</a>
 
+## T-Deck Plus touch UI
+
+The `ttgo_t_deck_plus_ui` build adds a full-screen touch interface for the LilyGO T-Deck Plus. More screenshots and details: [variants/ttgo_t_deck_plus_ui](variants/ttgo_t_deck_plus_ui/README.md).
+
+<img src="images/tdeck_ui/home.png" width="32%"> <img src="images/tdeck_ui/chat_received.png" width="32%"> <img src="images/tdeck_ui/friend_finder.png" width="32%">
+
 ____________________________________________________
 
 - Tracker with complete MENU !!! (see Wiki to know how to access it)
