@@ -6,7 +6,7 @@ Source: **https://github.com/hessu/aprs-symbols/** by Heikki Hannikainen, OH7LZB
 The set's README describes it as a symbol set "which can be used by any APRS
 applications, for free", and asks for a pointer back to the source, which is
 the link above. There is no single licence for the whole set: the source and
-licence of each symbol are listed in [COPYRIGHT.md](COPYRIGHT.md), copied
+licence of each symbol are listed in [aprs-symbols-COPYRIGHT.md](../../../src/tdeck_ui/licenses/aprs-symbols-COPYRIGHT.md), copied
 unchanged from that repository. In short:
 
 - Symbols drawn new by OH7LZB: CC BY-SA 2.0.

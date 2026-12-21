@@ -24,4 +24,4 @@ python -m http.server 8320 --bind 127.0.0.1 --directory tools/tdeck_sim/web
   The log shows what the device would transmit. Simulated callsigns all contain `SIM`.
 
 ## Fonts
-`gen_fonts.py` regenerates `src/tdeck_ui/tdui_fonts.h` from `fonts/Montserrat-Medium.ttf` (SIL Open Font License 1.1, see `fonts/OFL.txt`).
+`gen_fonts.py` regenerates `src/tdeck_ui/tdui_fonts.h` from `fonts/Montserrat-Medium.ttf` (SIL Open Font License 1.1, see `src/tdeck_ui/licenses/OFL-Montserrat.txt`).

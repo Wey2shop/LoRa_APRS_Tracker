@@ -2,7 +2,16 @@
 
 A full-screen touch interface for the LilyGO T-Deck Plus, built on the standard CA2RXU tracker firmware. Radio, GPS, beaconing, messaging and all settings are the normal tracker code; only the screen and input handling are new. It uses the same partition table and `tracker_conf.json` as `ttgo_t_deck_plus`, so it can be installed as a firmware-only update over an existing T-Deck Plus install without losing your settings.
 
-Screenshots are from the desktop simulator in `tools/tdeck_sim`, which runs the same UI code at the real 320×240 resolution.
+### On the real device
+
+| | |
+|:-:|:-:|
+| ![Home on a T-Deck Plus](../../images/tdeck_ui/photo_home.jpg) | ![Friend Finder on a T-Deck Plus](../../images/tdeck_ui/photo_friend_finder.jpg) |
+| ![Nearby on a T-Deck Plus](../../images/tdeck_ui/photo_nearby.jpg) | ![Settings on a T-Deck Plus](../../images/tdeck_ui/photo_settings.jpg) |
+
+### Screens
+
+The screenshots below are from the desktop simulator in `tools/tdeck_sim`, which runs the same UI code at the real 320×240 resolution.
 
 | | |
 |:-:|:-:|
@@ -35,6 +44,6 @@ Nine built-in presets (Sky is the default), each editable. A few of them on the 
 - Pin-driving options (TX/message LED, buzzer, flashlight, PTT) are not offered on this board and are forced off, including from the web setup page, because those GPIOs are used by the T-Deck Plus hardware.
 - Sounds play through the T-Deck Plus speaker (I2S pins 5/6/7).
 - UI preferences are kept in `/tdeck_ui.bin` on SPIFFS, separate from `tracker_conf.json`.
-- Fonts: Montserrat (SIL OFL 1.1, see `tools/tdeck_sim/fonts/OFL.txt`). APRS symbols: [hessu/aprs-symbols](https://github.com/hessu/aprs-symbols) (see `tools/assets/aprs-symbols/README.md`).
+- Fonts: Montserrat (SIL OFL 1.1, see [src/tdeck_ui/licenses](../../src/tdeck_ui/licenses/README.md)). APRS symbols: [hessu/aprs-symbols](https://github.com/hessu/aprs-symbols) (see the same folder).
 
 UI by M7USD, firmware by CA2RXU.
